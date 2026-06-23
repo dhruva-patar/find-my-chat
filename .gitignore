@@ -1,0 +1,10 @@
+input/*
+output/*
+*.zip
+conversations.json
+
+!input/.gitkeep
+!output/.gitkeep
+
+node_modules/
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "name": "chatgpt-export-extractor",
+  "version": "0.1.0",
+  "description": "Local utility to extract full ChatGPT conversations from exported conversations.json into markdown.",
+  "type": "module",
+  "scripts": {
+    "find": "node src/find-chat.js",
+    "extract": "node src/extract-chat-by-index.js"
+  },
+  "keywords": [
+    "chatgpt",
+    "export",
+    "conversation",
+    "markdown",
+    "extractor"
+  ],
+  "author": "Dhruva Patar",
+  "license": "MIT"
+}
