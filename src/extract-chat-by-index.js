@@ -1,16 +1,48 @@
 import fs from "fs";
 
-const INPUT_PATH = "input/conversations.json";
+//const INPUT_PATH = "input/conversations.json";
 const OUTPUT_DIR = "output";
 
 function loadConversations() {
-  if (!fs.existsSync(INPUT_PATH)) {
-    console.error(`Missing ${INPUT_PATH}`);
-    console.error("Place your ChatGPT export conversations.json inside input/");
+  const INPUT_DIR = "input";
+
+  if (!fs.existsSync(INPUT_DIR)) {
+    console.error("Missing input/ directory");
     process.exit(1);
   }
 
-  return JSON.parse(fs.readFileSync(INPUT_PATH, "utf8"));
+  const files = fs
+    .readdirSync(INPUT_DIR)
+    .filter((file) => {
+      return (
+        file === "conversations.json" ||
+        /^conversations-\d+\.json$/.test(file)
+      );
+    })
+    .sort();
+
+  if (files.length === 0) {
+    console.error("No conversation files found in input/");
+    console.error("Expected conversations.json or conversations-000.json files");
+    process.exit(1);
+  }
+
+  const conversations = [];
+
+  for (const file of files) {
+    const filePath = `${INPUT_DIR}/${file}`;
+    const data = JSON.parse(fs.readFileSync(filePath, "utf8"));
+
+    if (Array.isArray(data)) {
+      conversations.push(...data);
+    } else {
+      conversations.push(data);
+    }
+  }
+
+  console.log(`Loaded ${conversations.length} conversations from ${files.length} file(s)`);
+
+  return conversations;
 }
 
 function sanitizeFileName(name) {
