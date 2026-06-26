@@ -1,11 +1,13 @@
 {
-  "name": "chatgpt-export-extractor",
+  "name": "find-my-chat",
   "version": "0.1.0",
   "description": "Local utility to extract full ChatGPT conversations from exported conversations.json into markdown.",
   "type": "module",
   "scripts": {
     "find": "node src/find-chat.js",
-    "extract": "node src/extract-chat-by-index.js"
+    "extract": "node src/extract-chat-by-title.js",
+    "extract:title": "node src/extract-chat-by-title.js",
+    "extract:index": "node src/extract-chat-by-index.js"
   },
   "keywords": [
     "chatgpt",

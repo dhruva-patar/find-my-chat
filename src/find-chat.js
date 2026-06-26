@@ -1,15 +1,47 @@
 import fs from "fs";
 
-const INPUT_PATH = "input/conversations.json";
+const INPUT_DIR = "input";
 
 function loadConversations() {
-  if (!fs.existsSync(INPUT_PATH)) {
-    console.error(`Missing ${INPUT_PATH}`);
-    console.error("Place conversations.json inside input/");
+  if (!fs.existsSync(INPUT_DIR)) {
+    console.error("Missing input/ directory");
     process.exit(1);
   }
 
-  return JSON.parse(fs.readFileSync(INPUT_PATH, "utf8"));
+  const files = fs
+    .readdirSync(INPUT_DIR)
+    .filter((file) => /^conversations-\d+\.json$/.test(file))
+    .sort();
+
+  if (files.length === 0) {
+    console.error("No conversation chunk files found in input/");
+    console.error("Expected files like conversations-000.json");
+    process.exit(1);
+  }
+
+  const conversations = [];
+
+  for (const file of files) {
+    const filePath = `${INPUT_DIR}/${file}`;
+    const raw = fs.readFileSync(filePath, "utf8").trim();
+
+    if (!raw) {
+      console.warn(`Skipping empty file: ${filePath}`);
+      continue;
+    }
+
+    const data = JSON.parse(raw);
+
+    if (Array.isArray(data)) {
+      conversations.push(...data);
+    } else {
+      conversations.push(data);
+    }
+  }
+
+  console.log(`Loaded ${conversations.length} conversations from ${files.length} file(s)`);
+
+  return conversations;
 }
 
 const query = process.argv[2];
@@ -37,7 +69,7 @@ conversations.forEach((conversation, index) => {
   }
 });
 
-console.log(`Search: "${query}"\n`);
+console.log(`\nSearch: "${query}"\n`);
 
 console.log(`Title matches: ${titleMatches.length}`);
 titleMatches.forEach((result) => {
